@@ -1,0 +1,20 @@
+{
+  "name": "@diego/ibi",
+  "version": "0.1.0",
+  "exports": "./src/index.ts",
+  "license": "MIT",
+  "author": "Diego Araujo",
+  "tasks": {
+    "dev": "deno run -P src/index.ts",
+    "start": "deno run -P --cached-only main.ts"
+  },
+  "permissions": {
+    "default": {
+      "read": true
+    }
+  },
+  "imports": {
+    "@std/assert": "jsr:@std/assert@1",
+    "@std/path": "jsr:@std/path@^1.1.6"
+  }
+}

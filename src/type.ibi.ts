@@ -1,0 +1,137 @@
+export enum TokenType {
+  VAR = "VAR",
+  CONST = "CONST",
+
+  FUNCTION = "FUNCTION",
+  RETURN = "RETURN",
+
+  IF = "IF",
+  ELSE = "ELSE",
+  WHILE = "WHILE",
+
+  LEFT_BRACE = "LEFT_BRACE",
+  RIGHT_BRACE = "RIGHT_BRACE",
+
+  LEFT_PAREN = "LEFT_PAREN",
+  RIGHT_PAREN = "RIGHT_PAREN",
+
+  EQUAL_EQUAL = "EQUAL_EQUAL",
+  NOT_EQUAL = "NOT_EQUAL",
+
+  LESS_THAN = "LESS_THAN",
+  LESS_THAN_OR_EQUAL = "LESS_THAN_OR_EQUAL",
+  GREATER_THAN = "GREATER_THAN",
+  GREATER_THAN_OR_EQUAL = "GREATER_THAN_OR_EQUAL",
+
+  PLUS = "PLUS",
+  MINUS = "MINUS",
+  MULTIPLY = "MULTIPLY",
+  DIVIDE = "DIVIDE",
+
+  OR = "OR",
+  AND = "AND",
+
+  PRINT = "PRINT",
+  IDENTIFIER = "IDENTIFIER",
+
+  NUMBER_TYPE = "NUMBER_TYPE",
+  STRING_TYPE = "STRING_TYPE",
+  BOOLEAN_TYPE = "BOOLEAN_TYPE",
+  VOID_TYPE = "VOID_TYPE",
+
+  NUMBER = "NUMBER",
+  STRING = "STRING",
+  BOOLEAN = "BOOLEAN",
+
+  RECEIVE = "RECEIVE",
+  SEMICOLON = "SEMICOLON",
+}
+
+export type TokenLiteralType = TokenType.NUMBER | TokenType.STRING | TokenType.BOOLEAN;
+
+export type ValueType = string | number | boolean;
+
+export type OperationType = "+" | "-" | "*" | "/" | "&&" | "==" | "!=" | "<" | ">" | "<=" | ">=" | "||";
+
+export interface InterfaceToken {
+  type: TokenType;
+  column: number;
+  value: string;
+  line: number;
+}
+
+export interface InterfaceStringLiteralASTNode {
+  type: "StringLiteral";
+  value: string;
+}
+
+export interface InterfaceNumberLiteralASTNode {
+  type: "NumberLiteral";
+  value: number;
+}
+
+export interface InterfaceBooleanLiteralASTNode {
+  type: "BooleanLiteral";
+  value: boolean;
+}
+
+export interface InterfaceIdentifierExpressionASTNode {
+  type: "IdentifierExpression";
+  identifier: string;
+}
+
+export interface InterfaceBinaryExpressionASTNode {
+  type: "BinaryExpression";
+  right: ExpressionASTNodeType;
+  left: ExpressionASTNodeType;
+  operation: OperationType;
+}
+
+export type ValueLiteralASTNodeType =
+  | InterfaceBooleanLiteralASTNode
+  | InterfaceNumberLiteralASTNode
+  | InterfaceStringLiteralASTNode;
+
+export type ExpressionASTNodeType =
+  | ValueLiteralASTNodeType
+  | InterfaceIdentifierExpressionASTNode
+  | InterfaceBinaryExpressionASTNode;
+
+export interface InterfacePrintStatementASTNode {
+  type: "PrintStatement";
+  value: ExpressionASTNodeType;
+}
+
+export interface InterfaceVariableDeclarationASTNode {
+  type: "VariableDeclaration";
+  identifier: string;
+  value: ExpressionASTNodeType;
+}
+
+export interface InterfaceAssignmentASTNode {
+  type: "Assignment";
+  identifier: string;
+  value: ExpressionASTNodeType;
+}
+
+export interface InterfaceIfStatementASTNode {
+  type: "IfStatement";
+  condition: ExpressionASTNodeType;
+  body: StatementASTNodeType[];
+  elseBody?: StatementASTNodeType[];
+}
+
+export interface InterfaceWhileStatementASTNode {
+  type: "WhileStatement";
+  condition: ExpressionASTNodeType;
+  body: StatementASTNodeType[];
+}
+
+export type StatementASTNodeType =
+  | InterfacePrintStatementASTNode
+  | InterfaceVariableDeclarationASTNode
+  | InterfaceIfStatementASTNode
+  | InterfaceAssignmentASTNode
+  | InterfaceWhileStatementASTNode;
+
+export type ASTNodeType = ExpressionASTNodeType | StatementASTNodeType;
