@@ -173,7 +173,7 @@ export class Interpreter {
       case "+":
         return (left as number) + (right as number);
       case "-":
-        return (left as number) + (right as number);
+        return (left as number) - (right as number);
       case "*":
         return (left as number) * (right as number);
       case "/":

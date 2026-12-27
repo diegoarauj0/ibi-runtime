@@ -35,8 +35,21 @@ export class Parser {
       case TokenType.IDENTIFIER:
         return this.parseAssignment(tokens);
 
-      default:
-        throw new Error("Instrução inválida", { cause: currentToken });
+      default: {
+        const { type, value, line, column } = currentToken;
+        const location = `(line: ${line}, column: ${column})`;
+
+        const notImplemented = [TokenType.CONST, TokenType.FUNCTION, TokenType.RETURN, TokenType.ELSE];
+
+        if (notImplemented.includes(type)) {
+          throw new Error(`'${value}' is not supported yet. ${location}`, { cause: currentToken });
+        }
+
+        throw new Error(
+          `Unexpected token '${value}'. Expected 'var', 'print', 'if', 'while' or an identifier. ${location}`,
+          { cause: currentToken },
+        );
+      }
     }
   }
 
@@ -271,7 +284,7 @@ export class Parser {
       if (currentToken?.type === TokenType.BOOLEAN) {
         return {
           type: "BooleanLiteral",
-          value: Boolean(currentToken.value),
+          value: Boolean(currentToken.value === "true"),
         };
       }
 

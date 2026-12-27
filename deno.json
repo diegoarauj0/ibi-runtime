@@ -8,7 +8,9 @@
   "tasks": {
     "dev": "deno run -P src/bin.ts",
     "test": "deno test -P",
-    "compile": "deno compile --allow-read --output bin/ibi src/bin.ts"
+    "compile:linux": "deno compile --target x86_64-unknown-linux-gnu -o deno-compile/ibi src/bin.ts",
+    "compile:win": "deno compile --target x86_64-pc-windows-msvc -o deno-compile/ibi.exe src/bin.ts",
+    "compile": "deno task compile:linux && deno task compile:win"
   },
   "permissions": {
     "default": {
