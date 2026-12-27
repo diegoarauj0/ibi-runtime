@@ -72,7 +72,7 @@ export class Lexer {
       if (isInsideString) {
         if (isEscaped) {
           if (!constant.VALID_ESCAPES.includes(currentChar)) {
-            throw new Error(`Escape inválido: \\${currentChar}. (line: ${line}, column: ${column})`);
+            throw new Error(`Invalid escape sequence: \\${currentChar}. (line: ${line}, column: ${column})`);
           }
 
           isEscaped = false;
@@ -99,7 +99,7 @@ export class Lexer {
       //Esse exceção pega casos como '2fdf' ou '35s', mas não pega os casos de "1.1" ou "20 20"
       if (isInvalidDecimal && !isDecimalException) {
         throw new Error(
-          `Identificador inválido "${charsBuffer}${nextChar}". Um identificador não pode começar com um número. (line: ${line}, column: ${column})`,
+          `Invalid identifier "${charsBuffer}${nextChar}". An identifier cannot start with a number. (line: ${line}, column: ${column})`,
         );
       }
 
@@ -108,19 +108,19 @@ export class Lexer {
 
         if (decimalParts.length > 2) {
           throw new Error(
-            `Número decimal inválido "${charsBuffer}". Mais de um separador decimal encontrado. (line: ${line}, column: ${column})`,
+            `Invalid decimal number "${charsBuffer}". More than one decimal separator was found. (line: ${line}, column: ${column})`,
           );
         }
 
         if (!constant.NUMBER_LITERAL_REGEX.test(decimalParts[0] || "")) {
           throw new Error(
-            `Número decimal inválido "${charsBuffer}". Esperado um dígito antes do separador decimal. (line: ${line}, column: ${column})`,
+            `Invalid decimal number "${charsBuffer}". Expected a digit before the decimal separator. (line: ${line}, column: ${column})`,
           );
         }
 
         if (!constant.NUMBER_LITERAL_REGEX.test(decimalParts[1] || "")) {
           throw new Error(
-            `Número decimal inválido "${charsBuffer}". Esperado um dígito após o separador decimal. (line: ${line}, column: ${column})`,
+            `Invalid decimal number "${charsBuffer}". Expected a digit after the decimal separator. (line: ${line}, column: ${column})`,
           );
         }
       }

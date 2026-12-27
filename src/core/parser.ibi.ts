@@ -64,13 +64,13 @@ export class Parser {
       token = tokens[this.currentIndex] as types.InterfaceToken;
 
       if (token.type === TokenType.IF) {
-        if (nextToken?.type !== TokenType.LEFT_PAREN) throw new Error("Esperado um ( após 'if'.");
+        if (nextToken?.type !== TokenType.LEFT_PAREN) throw new Error("Expected '(' after 'if'.");
         this.currentIndex += 1;
         continue;
       }
 
       if (token.type === TokenType.LEFT_PAREN) {
-        if (nextToken?.type === undefined) throw new Error(`Invalid print`);
+        if (nextToken?.type === undefined) throw new Error("Invalid if statement.");
 
         this.currentIndex += 1;
         const condition = this.parseExpression(tokens);
@@ -97,13 +97,13 @@ export class Parser {
       token = tokens[this.currentIndex] as types.InterfaceToken;
 
       if (token.type === TokenType.WHILE) {
-        if (nextToken?.type !== TokenType.LEFT_PAREN) throw new Error("Esperado um ( após 'while'.");
+        if (nextToken?.type !== TokenType.LEFT_PAREN) throw new Error("Expected '(' after 'while'.");
         this.currentIndex += 1;
         continue;
       }
 
       if (token.type === TokenType.LEFT_PAREN) {
-        if (nextToken?.type === undefined) throw new Error(`Invalid print`);
+        if (nextToken?.type === undefined) throw new Error("Invalid while statement.");
 
         this.currentIndex += 1;
         const condition = this.parseExpression(tokens);
@@ -132,14 +132,14 @@ export class Parser {
       //Verifica se o token atual e um print
       if (token.type === TokenType.PRINT) {
         //Verifica se o proximo token e um (, caso não seja lança uma 'error'
-        if (nextToken?.type !== TokenType.LEFT_PAREN) throw new Error("Esperado um ( após 'print'.");
+        if (nextToken?.type !== TokenType.LEFT_PAREN) throw new Error("Expected '(' after 'print'.");
         this.currentIndex += 1;
         continue;
       }
 
       //Verifica se o token atual e um (
       if (token.type === TokenType.LEFT_PAREN) {
-        if (nextToken?.type === undefined) throw new Error(`Invalid print`);
+        if (nextToken?.type === undefined) throw new Error("Invalid print statement.");
         this.currentIndex += 1;
 
         value = { type: "PrintStatement", value: this.parseExpression(tokens) };
@@ -148,7 +148,7 @@ export class Parser {
 
       //Verifica se o token atual e um )
       if (token.type === TokenType.RIGHT_PAREN) {
-        if (nextToken?.type !== TokenType.SEMICOLON) throw new Error(`Invalid print`);
+        if (nextToken?.type !== TokenType.SEMICOLON) throw new Error("Invalid print statement. Expected ';' after ')'.");
         this.currentIndex += 2;
         break;
       }
@@ -169,7 +169,7 @@ export class Parser {
       token = tokens[this.currentIndex] as types.InterfaceToken;
 
       if (token.type === TokenType.IDENTIFIER) {
-        if (nextToken?.type !== TokenType.RECEIVE) throw new Error("Esperado um = após identificador.");
+        if (nextToken?.type !== TokenType.RECEIVE) throw new Error("Expected '=' after identifier.");
         identifier = token.value;
         this.currentIndex += 1;
         continue;
@@ -204,7 +204,7 @@ export class Parser {
       //Verifica se o token atual e uma variavel
       if (token.type === TokenType.VAR) {
         //Verifica se o proximo token e um identificador, caso não seja lança uma 'error'
-        if (nextToken?.type !== TokenType.IDENTIFIER) throw new Error("Esperado um identificador após 'var'.");
+        if (nextToken?.type !== TokenType.IDENTIFIER) throw new Error("Expected an identifier after 'var'.");
         this.currentIndex += 1;
         continue;
       }
@@ -212,7 +212,7 @@ export class Parser {
       //Verifica se o token atual e um identificador
       if (token.type === TokenType.IDENTIFIER) {
         //Verifica se o proximo token e um recebe, caso não seja lança uma 'error'
-        if (nextToken?.type !== TokenType.RECEIVE) throw new Error(`Esperado um = apos do '${token.value}'`);
+        if (nextToken?.type !== TokenType.RECEIVE) throw new Error(`Expected '=' after '${token.value}'.`);
         identifier = token.value;
         this.currentIndex += 1;
         continue;
@@ -241,7 +241,7 @@ export class Parser {
 
     while (tokens[this.currentIndex]?.type !== TokenType.RIGHT_BRACE) {
       if (!tokens[this.currentIndex]) {
-        throw new Error("Bloco não finalizado");
+        throw new Error("Unterminated block. Expected '}'.");
       }
 
       body.push(this.parseStatement(tokens));
@@ -294,7 +294,7 @@ export class Parser {
       };
     }
 
-    throw new Error("Expressão inválida", { cause: currentToken });
+    throw new Error("Invalid expression.", { cause: currentToken });
   }
 
   private parseMultiplicationExpression(tokens: types.InterfaceToken[]): types.ExpressionASTNodeType {

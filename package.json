@@ -1,21 +1,29 @@
 {
-  "name": "@diegoarauj0/ibi",
+  "name": "@diegoarauj0/ibi-runtime",
   "version": "0.1.0",
   "type": "module",
   "author": "Diego Araujo",
   "license": "MIT",
+  "main": "./dist/mod.js",
+  "module": "./dist/mod.js",
+  "types": "./dist/mod.d.ts",
   "bin": {
     "ibi": "dist/bin.js"
   },
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "types": "./dist/mod.d.ts",
+      "import": "./dist/mod.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js"
+    },
+    "./types": {
+      "types": "./dist/core/type.ibi.d.ts",
+      "import": "./dist/core/type.ibi.js"
     }
   },
-  "files": [
-    "dist"
-  ],
   "engines": {
     "node": ">=18"
   },
