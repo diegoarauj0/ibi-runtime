@@ -82,6 +82,38 @@ git clone <URL_DO_REPOSITORIO>
 cd <NOME_DO_DIRETORIO>
 ```
 
+## 🌐 Executando no navegador
+
+O Ibi pode ser executado diretamente no navegador, sem precisar instalar Node.js, Deno ou configurar um bundler. Basta importar o runtime por uma CDN.
+
+### Exemplo
+
+Crie um arquivo `index.html`:
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Ibi Runtime</title>
+
+  <script
+    type="module"
+    src="https://unpkg.com/@diegoarauj0/ibi-runtime@0.1.0/dist/ibi.esm.js">
+  </script>
+</head>
+<body>
+  <script type="text/ibi">
+    print("Ola Mundo");
+  </script>
+</body>
+</html>
+```
+
+Ao abrir a página, o runtime carrega e executa os scripts identificados com `type="text/ibi"`.
+
+**Observação:** o runtime utiliza ES Modules e, por isso, precisa ser carregado com `type="module"`.
+
 ## ▶️ Comandos
 
 ### 🦕 Deno
