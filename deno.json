@@ -4,17 +4,15 @@
   "exports": "./src/index.ts",
   "license": "MIT",
   "author": "Diego Araujo",
+  "nodeModulesDir": "auto",
   "tasks": {
-    "dev": "deno run -P src/index.ts",
-    "start": "deno run -P --cached-only main.ts"
+    "dev": "deno run -P src/bin.ts",
+    "test": "deno test -P",
+    "compile": "deno compile --allow-read --output bin/ibi src/bin.ts"
   },
   "permissions": {
     "default": {
       "read": true
     }
-  },
-  "imports": {
-    "@std/assert": "jsr:@std/assert@1",
-    "@std/path": "jsr:@std/path@^1.1.6"
   }
 }

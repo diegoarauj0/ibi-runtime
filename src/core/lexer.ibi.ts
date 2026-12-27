@@ -27,7 +27,7 @@ export class Lexer {
       const position = Number(index);
 
       const nextChar = textInArray[position + 1];
-      const currentChar = textInArray[position];
+      const currentChar = textInArray[position]!;
 
       //Aumenta 1 na column
       column++;
@@ -71,7 +71,7 @@ export class Lexer {
       //Essa parte foi chata demais de criar -_-
       if (isInsideString) {
         if (isEscaped) {
-          if (!constant.VALID_SCAPES.includes(currentChar)) {
+          if (!constant.VALID_ESCAPES.includes(currentChar)) {
             throw new Error(`Escape inválido: \\${currentChar}. (line: ${line}, column: ${column})`);
           }
 
@@ -112,13 +112,13 @@ export class Lexer {
           );
         }
 
-        if (!constant.NUMBER_LITERAL_REGEX.test(decimalParts[0])) {
+        if (!constant.NUMBER_LITERAL_REGEX.test(decimalParts[0] || "")) {
           throw new Error(
             `Número decimal inválido "${charsBuffer}". Esperado um dígito antes do separador decimal. (line: ${line}, column: ${column})`,
           );
         }
 
-        if (!constant.NUMBER_LITERAL_REGEX.test(decimalParts[1])) {
+        if (!constant.NUMBER_LITERAL_REGEX.test(decimalParts[1] || "")) {
           throw new Error(
             `Número decimal inválido "${charsBuffer}". Esperado um dígito após o separador decimal. (line: ${line}, column: ${column})`,
           );
@@ -131,7 +131,7 @@ export class Lexer {
         continue;
       }
 
-      const nextCharIsDelimiter = /\s/.test(nextChar || " ") || constant.TOKEN.SEMICOLON?.indexOf(nextChar) !== -1;
+      const nextCharIsDelimiter = /\s/.test(nextChar || " ") || constant.TOKEN.SEMICOLON?.indexOf(nextChar || "") !== -1;
       const nextCharIsInvalidIdentifier = nextChar === undefined ? false : !constant.IDENTIFIER_REGEX.test(nextChar);
       const currentCharIsInvalidIdentifier = !constant.IDENTIFIER_REGEX.test(currentChar);
 

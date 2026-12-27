@@ -31,7 +31,7 @@ export class Interpreter {
       const variable = this.evaluate(node.value);
       const type = this.variableTypeToTokenType[typeof variable as "string" | "number" | "boolean"];
 
-      return this.scope.assing(node.identifier, variable, type);
+      return this.scope.assign(node.identifier, variable, type);
     }
 
     if (node.type === "WhileStatement") {

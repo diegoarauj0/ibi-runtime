@@ -1,7 +1,0 @@
-var nome = "diego";
-
-if (true) {
-  nome = "joão";
-}
-
-print(nome);

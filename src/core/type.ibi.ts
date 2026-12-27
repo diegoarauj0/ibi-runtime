@@ -51,7 +51,11 @@ export type TokenLiteralType = TokenType.NUMBER | TokenType.STRING | TokenType.B
 
 export type ValueType = string | number | boolean;
 
-export type OperationType = "+" | "-" | "*" | "/" | "&&" | "==" | "!=" | "<" | ">" | "<=" | ">=" | "||";
+export type ArithmeticOperationType = "+" | "-" | "*" | "/";
+export type ComparisonOperationType = "==" | "!=" | "<" | ">" | "<=" | ">=";
+export type LogicalOperationType = "&&" | "||";
+
+export type OperationType = ArithmeticOperationType | ComparisonOperationType | LogicalOperationType;
 
 export interface InterfaceToken {
   type: TokenType;
@@ -82,8 +86,8 @@ export interface InterfaceIdentifierExpressionASTNode {
 
 export interface InterfaceBinaryExpressionASTNode {
   type: "BinaryExpression";
-  right: ExpressionASTNodeType;
   left: ExpressionASTNodeType;
+  right: ExpressionASTNodeType;
   operation: OperationType;
 }
 
@@ -96,6 +100,8 @@ export type ExpressionASTNodeType =
   | ValueLiteralASTNodeType
   | InterfaceIdentifierExpressionASTNode
   | InterfaceBinaryExpressionASTNode;
+
+export type BlockType = StatementASTNodeType[];
 
 export interface InterfacePrintStatementASTNode {
   type: "PrintStatement";
@@ -117,14 +123,14 @@ export interface InterfaceAssignmentASTNode {
 export interface InterfaceIfStatementASTNode {
   type: "IfStatement";
   condition: ExpressionASTNodeType;
-  body: StatementASTNodeType[];
-  elseBody?: StatementASTNodeType[];
+  body: BlockType;
+  elseBody?: BlockType;
 }
 
 export interface InterfaceWhileStatementASTNode {
   type: "WhileStatement";
   condition: ExpressionASTNodeType;
-  body: StatementASTNodeType[];
+  body: BlockType;
 }
 
 export type StatementASTNodeType =
@@ -135,3 +141,17 @@ export type StatementASTNodeType =
   | InterfaceWhileStatementASTNode;
 
 export type ASTNodeType = ExpressionASTNodeType | StatementASTNodeType;
+
+export interface InterfaceVariable {
+  type: TokenLiteralType;
+  value: ValueType;
+}
+
+export type EnvironmentLookupType = ({ exists: true } & InterfaceVariable) | { exists: false; value: null; type: null };
+
+export interface InterfaceScopeLookup {
+  type: TokenLiteralType | null;
+  hasParentVariable: boolean;
+  value: ValueType | null;
+  hasVariable: boolean;
+}

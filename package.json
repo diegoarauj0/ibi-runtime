@@ -1,0 +1,35 @@
+{
+  "name": "@diego/ibi",
+  "version": "0.1.0",
+  "type": "module",
+  "author": "Diego Araujo",
+  "license": "MIT",
+  "bin": {
+    "ibi": "dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build:npm": "tsc",
+    "build:web": "esbuild src/browser.ts --bundle --minify --format=iife --global-name=Ibi --outfile=dist/ibi.min.js && esbuild src/browser.ts --bundle --minify --format=esm --outfile=dist/ibi.esm.js",
+    "build": "npm run build:npm && npm run build:web"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "esbuild": "^0.25.0",
+    "@types/node": "^26.6.12"
+  }
+}

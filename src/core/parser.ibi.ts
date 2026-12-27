@@ -17,7 +17,7 @@ export class Parser {
   }
 
   private parseStatement(tokens: types.InterfaceToken[]): types.StatementASTNodeType {
-    const currentToken = tokens[this.currentIndex];
+    const currentToken = tokens[this.currentIndex]!;
 
     switch (currentToken.type) {
       case TokenType.VAR:
@@ -244,7 +244,7 @@ export class Parser {
   }
 
   private parsePrimaryExpression(tokens: types.InterfaceToken[]): types.ExpressionASTNodeType {
-    const currentToken = tokens[this.currentIndex];
+    const currentToken = tokens[this.currentIndex]!;
 
     const isBoolean = currentToken.type === TokenType.BOOLEAN;
     const isNumber = currentToken?.type === TokenType.NUMBER;
@@ -291,7 +291,7 @@ export class Parser {
     let isDivide = tokens[this.currentIndex]?.type === TokenType.DIVIDE;
 
     while (isMultiply || isDivide) {
-      const currentOperation = tokens[this.currentIndex].value as types.OperationType;
+      const currentOperation = tokens[this.currentIndex]!.value as types.OperationType;
 
       this.currentIndex++;
 
@@ -313,7 +313,7 @@ export class Parser {
     let isMinus = tokens[this.currentIndex]?.type === TokenType.MINUS;
 
     while (isPlus || isMinus) {
-      const currentOperation = tokens[this.currentIndex].value as types.OperationType;
+      const currentOperation = tokens[this.currentIndex]!.value as types.OperationType;
 
       this.currentIndex++;
 
@@ -338,7 +338,7 @@ export class Parser {
     let isLessThanOrEqual = tokens[this.currentIndex]?.type === TokenType.LESS_THAN_OR_EQUAL;
 
     while (isGreaterThan || isGreaterOrEqual || isLessThan || isLessThanOrEqual) {
-      const currentOperation = tokens[this.currentIndex].value as types.OperationType;
+      const currentOperation = tokens[this.currentIndex]!.value as types.OperationType;
 
       this.currentIndex++;
 
@@ -363,7 +363,7 @@ export class Parser {
     let isNotEqual = tokens[this.currentIndex]?.type === TokenType.NOT_EQUAL;
 
     while (isEqual || isNotEqual) {
-      const currentOperation = tokens[this.currentIndex].value as types.OperationType;
+      const currentOperation = tokens[this.currentIndex]!.value as types.OperationType;
 
       this.currentIndex++;
 
@@ -382,7 +382,7 @@ export class Parser {
     let left = this.parseEqualityExpression(tokens);
 
     while (tokens[this.currentIndex]?.type === TokenType.AND) {
-      const currentOperation = tokens[this.currentIndex].value as types.OperationType;
+      const currentOperation = tokens[this.currentIndex]!.value as types.OperationType;
 
       this.currentIndex++;
 
@@ -398,7 +398,7 @@ export class Parser {
     let left = this.parseLogicalAndExpression(tokens);
 
     while (tokens[this.currentIndex]?.type === TokenType.OR) {
-      const currentOperation = tokens[this.currentIndex].value as types.OperationType;
+      const currentOperation = tokens[this.currentIndex]!.value as types.OperationType;
 
       this.currentIndex++;
 
