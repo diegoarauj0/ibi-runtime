@@ -1,6 +1,21 @@
+<div align="center">
+
 # Ibi Runtime
 
-## 📚 Visão geral
+Uma linguagem de script interpretada, escrita em TypeScript, que roda no terminal e no navegador.
+
+![GitHub repo size](https://img.shields.io/github/repo-size/diegoarauj0/ibi-runtime?style=for-the-badge)
+![GitHub License](https://img.shields.io/github/license/diegoarauj0/ibi-runtime?style=for-the-badge)
+![npm](https://img.shields.io/npm/v/@diegoarauj0/ibi-runtime?style=for-the-badge)
+
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![Deno](https://img.shields.io/badge/Deno-000000?style=for-the-badge&logo=deno&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![esbuild](https://img.shields.io/badge/esbuild-FFCF00?style=for-the-badge&logo=esbuild&logoColor=black)
+
+</div>
+
+## Visão geral
 
 Ibi é uma linguagem de script interpretada, com runtime escrito em TypeScript.
 
@@ -8,16 +23,29 @@ O runtime transforma o código em tokens, converte os tokens em uma árvore sint
 
 > **Status:** `0.1.0` — beta.
 
-## 🖥️ Tecnologias
+## Funcionalidades
 
-| Tecnologia | Função |
-| --- | --- |
-| 🟦 **TypeScript** | Linguagem da implementação. |
-| 🦕 **Deno** | Execução, testes e compilação dos binários. |
-| 🟩 **Node.js 18+** | Ambiente suportado pelo pacote npm. |
-| 📦 **esbuild** | Geração dos bundles para navegador. |
+- Variáveis com `var` e reatribuição.
+- Números, textos e booleanos.
+- Operadores `+ - * /`, `==`, `<`, `>`, `<=` e `>=`.
+- `if`, `while` e `print`, com escopo por bloco.
+- Execução por linha de comando, como biblioteca ou no navegador.
 
-## 🏗️ Arquitetura
+## Tecnologias
+
+- <img src="https://cdn.simpleicons.org/typescript" alt="TypeScript" height="15"/> **TypeScript**  
+  Linguagem da implementação.
+
+- <img src="https://cdn.simpleicons.org/deno" alt="Deno" height="15"/> **Deno**  
+  Desenvolvimento e compilação dos binários.
+
+- <img src="https://cdn.simpleicons.org/nodedotjs" alt="Node.js" height="15"/> **Node.js**  
+  Ambiente suportado pelo pacote npm (18+).
+
+- <img src="https://cdn.simpleicons.org/esbuild" alt="esbuild" height="15"/> **esbuild**  
+  Geração dos bundles para navegador.
+
+## Arquitetura
 
 ```mermaid
 flowchart LR
@@ -35,7 +63,7 @@ flowchart LR
 | **Scope** | Encadeia os escopos e resolve variáveis. |
 | **Environment** | Armazena as variáveis de um escopo. |
 
-## ✍️ A linguagem
+## A linguagem
 
 ```js
 var total = 0;
@@ -66,23 +94,40 @@ total: 15
 | Saída | `print(valor);` |
 | Condicional | `if (condição) { ... }` |
 | Repetição | `while (condição) { ... }` |
-| Browser | Possibilidade de executar programas em ambientes de navegador. |
 
 Blocos de `if` e `while` criam um novo escopo. Variáveis declaradas dentro deles não existem fora, mas variáveis externas podem ser alteradas.
 
-## ✅ Pré-requisitos
+## Pré-requisitos
 
 - **Deno**, para desenvolvimento; ou
 - **Node.js 18+** e npm, para o build do pacote.
 
-## 🚀 Instalação
+## Instalação
+
+Pelo npm:
 
 ```bash
-git clone <URL_DO_REPOSITORIO>
-cd <NOME_DO_DIRETORIO>
+npm install -g @diegoarauj0/ibi-runtime
+ibi programa.ibi
 ```
 
-## 🌐 Executando no navegador
+A partir do código-fonte:
+
+```bash
+git clone https://github.com/diegoarauj0/ibi-runtime.git
+cd ibi-runtime
+npm install
+```
+
+## Usando como biblioteca
+
+```js
+import { run } from "@diegoarauj0/ibi-runtime";
+
+run('print("Olá, mundo");');
+```
+
+## Executando no navegador
 
 O Ibi pode ser executado diretamente no navegador, sem precisar instalar Node.js, Deno ou configurar um bundler. Basta importar o runtime por uma CDN.
 
@@ -114,18 +159,18 @@ Ao abrir a página, o runtime carrega e executa os scripts identificados com `ty
 
 **Observação:** o runtime utiliza ES Modules e, por isso, precisa ser carregado com `type="module"`.
 
-## ▶️ Comandos
+## Scripts disponíveis
 
-### 🦕 Deno
+### Deno
 
 | Comando | Descrição |
 | --- | --- |
-| `deno task dev` | Executa `src/bin.ts`. |
+| `deno task dev programa.ibi` | Executa um arquivo com `src/bin.ts`. |
 | `deno task compile:linux` | Gera o binário Linux x86_64 em `deno-compile/ibi`. |
 | `deno task compile:win` | Gera o binário Windows x86_64 em `deno-compile/ibi.exe`. |
 | `deno task compile` | Gera os dois binários. |
 
-### 📦 npm
+### npm
 
 ```bash
 npm install
@@ -138,6 +183,6 @@ npm run build
 | `npm run build:web` | Gera `dist/ibi.min.js` (global `Ibi`) e `dist/ibi.esm.js`. |
 | `npm run build` | Executa os dois builds. |
 
-## 📄 Licença
+## Licença
 
 Este projeto está sob a licença MIT. Consulte o arquivo [LICENSE](./LICENSE) para mais informações.
